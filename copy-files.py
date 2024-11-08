@@ -13,8 +13,8 @@ fwork = os.path.join(fdir, "work")
 
 # Files list
 fnames = [
-    "pyFun.json",
-    "fun3d.nml",
+    "pyLCH.json",
+    "chem.vars",
     "arrow-far.tri",
     "arrow-far.xml",
     "arrow-far.ugrid",
