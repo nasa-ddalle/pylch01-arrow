@@ -15,10 +15,9 @@
     "ShellCmds": [
         ". $MODULESHOME/init/bash",
         "module use -a /home5/ddalle/share/modulefiles",
-        "module use -a /home3/mpark/shared/n1337/modulefiles",
-        "module load fun3d",
-        "module load cape",
-        "module load mpi-sgi/mpt.2.12r16",
+        "module use -a /swbuild/jylin/AC/CL/CFD_mfiles",
+        "module load Chem/4.0_p8_TOSS4_ROME_hpeMPI_GNU_20230324",
+        "module load cape/devel",
         "module load python3/3.11.5"
     ],
 
