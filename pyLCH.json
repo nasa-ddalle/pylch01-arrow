@@ -39,7 +39,7 @@
 
     "Mesh": {
         "MeshFile": [
-            "arrow-far.ugrid"
+            "arrow-far.vog"
         ],
         "BCFile": "arrow-far.mapbc",
         "TriFile": "arrow-far.tri"
