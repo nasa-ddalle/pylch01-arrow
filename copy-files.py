@@ -15,6 +15,7 @@ fwork = os.path.join(fdir, "work")
 fnames = [
     "pyLCH.json",
     "chem.vars",
+    "matrix.csv",
     "arrow-far.tri",
     "arrow-far.xml",
     "arrow-far.ugrid",

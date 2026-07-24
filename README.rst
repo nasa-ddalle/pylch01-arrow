@@ -34,6 +34,7 @@ The files in this folder are listed below with a short description.  In this
 case, the run matrix is defined within the ``pyLCH.json`` file.
 
     * ``pyLCH.json``: Master input control file for CAPE
+    * ``matrix.csv``: Run matrix conditions
     * ``chem.vars``: Template Chem "``.vars``" input file
     * ``arrow-far.vog``: Volume grid, Loci/CHEM format, also HDF5
     * ``arrow-far.mapbc``: Boundary conditions file
@@ -88,8 +89,8 @@ run matrix variables, which might be
 
 It is permitted in CAPE not to specify these inputs and just keep a constant
 value inherited from the ``.vars`` template, but it would be unusual to have
-varying Mach numbers and a constant freestream state.  If we look at the final
-section in ``pyLCH.json``, we see that dynanic pressure and temperature are
+varying Mach numbers and a constant freestream state. If we look at the final
+section in ``pyLCH.json``, we see that Reynolds number and temperature are
 indeed run matrix keys.
 
     .. code-block:: javascript
@@ -97,25 +98,26 @@ indeed run matrix keys.
         // Run matrix description
         "RunMatrix": {
             // File and variable list
-            "File": "",
+            "File": "matrix.csv",
             "Keys": [
                 "mach", "alpha", "beta", "Re", "T", "config", "Label"
             ],
             // Modify one definition
             "Definitions": {
-                "mach": {"Format": "%.2f"}
+                "mach": {
+                    "Format": "%.2f"
+                },
+                "Re": {
+                    "Units": "1/in"
+                },
+                "T": {
+                    "Units": "R"
+                }
             },
             // Group settings
             "GroupMesh": false,
             // Label universal
-            "Label": "",
-            "config": "arrow",
-            // Local values
-            "mach":  [0.8, 0.8, 0.84, 1.2],
-            "alpha": [0.0, 2.0, 0.0,  0.0],
-            "beta":  [0.0, 0.0, 0.0,  0.0],
-            "Re":    [1e3, 1e3, 1e4,  1e4],
-            "T":     [478, 478, 478,  478]
+            "config": "arrow"
         }
         
 The second line, *Keys*, lists the five input variables we have discussed above
@@ -131,10 +133,23 @@ this *Definitions* section.  Some of them are discussed in other examples, and
 the complete guide can be found in :ref:`the "RunMatrix" section of the JSON
 guide <cape-json-RunMatrix>`.
 
-In this case, we have decided to specify the values of the variables within the
-JSON file.  We can specify a list with one value for each case, as in ``"mach":
-[0.8, 0.8, 0.84, 1.2]`` or a constant value that applies to all cases as in
-``"config": "arrow"``.
+In addition, we have specified the Reynolds number and temperature to use
+inches and Rankine, even though CHEM expects SI units; CAPE will automatically
+convert them to the expected units when writing the final ``.vars`` files.
+
+In this case, we have decided to specify the values of the variables with a run
+matrix file.
+
+.. code-block:: csv
+
+    # mach, alpha, beta, Re, T, config, Label
+      0.80, 0.0, 0.0, 1.0e3, 478.0, not_used, 
+      0.80, 2.0, 0.0, 1.0e3, 478.0, not_used, 
+      0.84, 0.0, 0.0, 1.0e3, 478.0, not_used, 
+      1.20, 0.0, 0.0, 1.0e3, 478.0, not_used,
+
+However we override the *config* column from ``matrix.csv`` by adding
+``"config": "arrow"`` in the JSON file.
 
 To actually run a case, specifically the first case, run the following command.
 It will show some status updates as it runs, but this may take a respectable
@@ -143,18 +158,21 @@ can be aborted with a ``Ctrl-C`` command if desired.
 
     .. code-block:: bash
     
-        $ pyfun -I 0
+        $ pylch -I 0
         Case Config/Run Directory  Status  Iterations  Que CPU Time 
         ---- --------------------- ------- ----------- --- --------
         0    arrow/m0.80a0.0b0.0   ---     /           .            
           Case name: 'arrow/m0.80a0.0b0.0' (index 0)
              Starting case 'arrow/m0.80a0.0b0.0'.
-         > nodet --animation_freq 500
-             (PWD = '/home/dalle/usr/pycart/examples/pyfun/arrow/arrow/m0.80a0.0b0.0')
-             (STDOUT = 'fun3d.out')
-         > nodet --animation_freq 500
-             (PWD = '/home/dalle/usr/pycart/examples/pyfun/arrow/arrow/m0.80a0.0b0.0')
-             (STDOUT = 'fun3d.out')
+          > chem pylch
+              (PWD = 'arrow/m0.80a0.0b0.0/')
+              (STDOUT = 'chem.out')
+              (STDERR = 'chem.err')
+          > chem pylch 0
+              (PWD = 'arrow/m0.80a0.0b0.0/')
+              (STDOUT = 'chem.out')
+              (STDERR = 'chem.err')
+
         
         Submitted or ran 1 job(s).
         
@@ -165,7 +183,7 @@ folder.  Then we can check the status using another ``pyfun -c`` call.
 
     .. code-block:: bash
     
-        $ pyfun -c
+        $ cape -c
         Case Config/Run Directory  Status  Iterations  Que CPU Time 
         ---- --------------------- ------- ----------- --- --------
         0    arrow/m0.80a0.0b0.0   RUN     57/1000     .        0.7 
@@ -180,7 +198,7 @@ change to the following.
 
     .. code-block:: bash
     
-        $ pyfun -c
+        $ pylch -c
         Case Config/Run Directory  Status  Iterations  Que CPU Time 
         ---- --------------------- ------- ----------- --- --------
         0    arrow/m0.80a0.0b0.0   DONE    1000/1000   .        7.5 
