@@ -1,7 +1,7 @@
 
-.. _pyfun-ex01-arrow:
+.. _pylch-ex01-arrow:
 
-Demo 1: Basic Viscous FUN3D Usage on Arrow with Fins
+Demo 1: Basic Lochi/CHEM Usage on Arrow with Fins
 ====================================================
 
 This is a simple pyfun example that runs FUN3D on a fixed grid on an arrow
@@ -11,8 +11,8 @@ To get started, clone the repo and run a couple of commands.
 
     .. code-block:: console
 
-        $ git clone https://github.com/nasa-ddalle/pyfun01-arrow.git
-        $ cd pyfun01-bullet
+        $ git clone https://github.com/nasa-ddalle/pylch01-arrow.git
+        $ cd pylch01-bullet
         $ ./copy-files.py
         $ cd work/
 
@@ -31,32 +31,32 @@ shown below.
         Simple bullet shape triangulation with four fins
         
 The files in this folder are listed below with a short description.  In this
-case, the run matrix is defined within the ``pyFun.json`` file.
+case, the run matrix is defined within the ``pyLCH.json`` file.
 
-    * ``pyFun.json``: Master input control file for pyFun
-    * ``fun3d.nml``: Template namelist file
-    * ``arrow-far.ugrid``: Volume grid, ASCII AFLR3 format
+    * ``pyLCH.json``: Master input control file for CAPE
+    * ``chem.vars``: Template Chem "``.vars``" input file
+    * ``arrow-far.vog``: Volume grid, Loci/CHEM format, also HDF5
     * ``arrow-far.mapbc``: Boundary conditions file
     * ``arrow-far.tri``: (Not used) Cart3D surface triangulation
     * ``arrow-far.xml``: (Not used) XML files used to define larger components
     
-To get started, make sure that the ``$PYCART/bin`` folder is part of your
+To get started, make sure that the ``$CAPE/bin`` folder is part of your
 path and ``$PYCART`` is listed in the environment variable *PYTHONPATH*.  It is
 a good idea to put these in your startup file or create a module.  For a BASH
 environment, the following commands set up the environment for using pyCart
-assuming that ``$HOME/pycart`` is where pyCart was installed.
+assuming that ``$HOME/cape`` is where CAPE was installed.
 
     .. code-block:: bash
     
-        export PATH="$PATH:$HOME/pycart/bin"
-        export PYTHONPATH="$PYTHONPATH:$HOME/pycart"
+        export PATH="$PATH:$HOME/cape/bin"
+        export PYTHONPATH="$PYTHONPATH:$HOME/cape"
         
 For a C-shell environment, use the following.
 
     .. code-block:: csh
     
-        setenv PATH "$PATH:$HOME/pycart/bin"
-        setenv PYTHONPATH "$PYTHONPATH:$HOME/pycart"
+        setenv PATH "$PATH:$HOME/cape/bin"
+        setenv PYTHONPATH "$PYTHONPATH:$HOME/cape"
         
 Assuming the present working directory is in this demo folder, i.e.
 ``$PYCART/examples/pycart/01_bullet``, a good first test command is the
@@ -64,7 +64,7 @@ following, which checks the status of each case in the matrix.
 
     .. code-block:: bash
     
-        $ pyfun -c
+        $ pylch -c
         Case Config/Run Directory  Status  Iterations  Que CPU Time 
         ---- --------------------- ------- ----------- --- --------
         0    arrow/m0.80a0.0b0.0   ---     /           .            
@@ -72,19 +72,25 @@ following, which checks the status of each case in the matrix.
         2    arrow/m0.84a0.0b0.0   ---     /           .            
         3    arrow/m1.20a0.0b0.0   ---     /           .  
 
-Here pyFun has read the default master file name, ``pyFun.json`` and determined
+Here CAPE has read the default master file name, ``pyLCH.json`` and determined
 that this is a setup with four cases.  The run matrix has at least three input
 variables, which are Mach number, angle of attack, and sideslip, although the
 user can't tell yet whether or not there are more input variables that don't
 affect the parametric folder names.
 
-As it turns out, this is a viscous example, so we should expect Reynolds number
-per inch and freestream static temperature to be inputs.   It is permitted in
-pyFun not to specify these inputs and just keep a constant value inherited from
-the ``fun3d.nml`` namelist, but it would be unusual to have varying Mach
-numbers and a constant freestream state.  If we look at the final section in
-``pyFun.json``, we see that Reynolds number and temperature are indeed
-variables.
+As it turns out, this is a viscous example, so we should expect two additional
+run matrix variables, which might be
+
+* Reynolds number (per length) and temperature
+* Density and temperature
+* Dynamic pressure and temperature
+* Static pressure and temperature
+
+It is permitted in CAPE not to specify these inputs and just keep a constant
+value inherited from the ``.vars`` template, but it would be unusual to have
+varying Mach numbers and a constant freestream state.  If we look at the final
+section in ``pyLCH.json``, we see that dynanic pressure and temperature are
+indeed run matrix keys.
 
     .. code-block:: javascript
     
