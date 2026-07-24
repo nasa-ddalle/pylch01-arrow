@@ -241,25 +241,25 @@
     // Run matrix description
     "RunMatrix": {
         // File and variable list
-        "File": "",
+        "File": "matrix.csv",
         "Keys": [
             "mach", "alpha", "beta", "Re", "T", "config", "Label"
         ],
         // Modify one definition
         "Definitions": {
-            "mach": {"Format": "%.2f"}
+            "mach": {
+                "Format": "%.2f"
+            },
+            "Re": {
+                "Units": "1/in"
+            },
+            "T": {
+                "Units": "R"
+            }
         },
         // Group settings
-        "GroupPrefix": "poweroff",
         "GroupMesh": false,
         // Label universal
-        "Label": "",
-        "config": "arrow",
-        // Local values
-        "mach":  [0.8, 0.8, 0.84, 1.2],
-        "alpha": [0.0, 2.0, 0.0,  0.0],
-        "beta":  [0.0, 0.0, 0.0,  0.0],
-        "Re":    [1e3, 1e3, 1e4,  1e4],
-        "T":     [478, 478, 478,  478]
+        "config": "arrow"
     }
 }
