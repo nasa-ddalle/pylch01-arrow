@@ -30,7 +30,7 @@
         "PhaseSequence": [0, 1],
         // Mode control
         "qsub": false,
-        "MPI": false
+        "MPI": true 
     },
 
     "Vars": {
