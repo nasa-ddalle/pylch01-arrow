@@ -15,8 +15,8 @@
     "ShellCmds": [
         ". $MODULESHOME/init/bash",
         "module use -a /home5/ddalle/share/modulefiles",
-        "module use -a /swbuild/jylin/AC/CL/CFD_mfiles",
-        "module load Chem/4.0_p8_TOSS4_ROME_hpeMPI_GNU_20230324",
+        "module use -a /swbuild/ER42/Module-Files",
+        "module load Chem/4.0.p10-MPI-GNU-2025.07.09",
         "module load cape/devel",
         "module load python3/3.11.5"
     ],
@@ -34,7 +34,7 @@
     },
 
     "Vars": {
-        "turbulence_model": "SA"
+        "turbulence_model": "SST"
     },
 
     "Mesh": {

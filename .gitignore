@@ -6,6 +6,8 @@
 *.asv
 *.swp
 
-# Working folder
-work
+# Working folder(s)
+/arrow
+/work
+/log
 
